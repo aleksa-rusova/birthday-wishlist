@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>Панель хозяйки · Сашин вишлист</title>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="wordmark" href="./"><span class="route-mark" aria-hidden="true"></span> Сашин вишлист</a>
+    <span id="demo-tag" class="demo-tag" hidden>Предпросмотр</span>
+  </header>
+  <main class="shell admin">
+    <h1>Панель хозяйки</h1>
+    <p id="admin-status" class="notice" role="status" hidden></p>
+    <form id="login" class="panel login" hidden>
+      <h2>Вход</h2>
+      <label>Почта<input type="email" name="email" autocomplete="username" required></label>
+      <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button primary" type="submit">Войти</button>
+    </form>
+    <div id="admin-content" hidden>
+      <div class="admin-tools">
+        <button id="admin-refresh" class="button secondary" type="button">Обновить</button>
+        <button id="logout" class="button secondary" type="button" hidden>Выйти</button>
+      </div>
+      <section class="panel" aria-labelledby="funds-heading">
+        <h2 id="funds-heading">Сборы</h2>
+        <p>Общие ссылки добавь в карточку «Просто скинуться». В сумму подарка включай поступления с его названием. Переводы без пометки учитывай в общем сборе.</p>
+        <div id="funds"></div>
+      </section>
+      <section class="panel" aria-labelledby="reservations-heading">
+        <h2 id="reservations-heading">Активные брони</h2>
+        <div id="reservations"></div>
+      </section>
+      <section class="panel" id="history-panel" aria-labelledby="history-heading" hidden>
+        <h2 id="history-heading">Прежние отметки о переводах</h2>
+        <div id="history"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

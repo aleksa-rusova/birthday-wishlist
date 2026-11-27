@@ -1,0 +1,151 @@
+[
+  {
+    "id": "weekend-trip",
+    "title": "Выходные за городом",
+    "description": "Пара дней в домике среди деревьев. Хочу в «Вили Улей» или в Астроглэмпинг.",
+    "kind": "fund",
+    "amount": 3000000,
+    "image": "images/sketch-weekend-summer.webp",
+    "links": [
+      { "label": "Вили Улей", "url": "https://villy-uley.ru/" },
+      { "label": "Астроглэмпинг · Astroglamp", "url": "https://astroglamp.ru/" }
+    ]
+  },
+  {
+    "id": "mortgage-month",
+    "title": "Минус месяц ипотеки",
+    "description": "Можно скинуться на досрочное погашение.",
+    "kind": "fund",
+    "amount": null,
+    "priceNote": "Любая сумма",
+    "image": "images/sketch-mortgage-nursery.webp"
+  },
+  {
+    "id": "birthday-fund",
+    "title": "Просто скинуться",
+    "description": "Если хочется поздравить меня переводом, выбирай любой из банков.",
+    "kind": "fund",
+    "amount": null,
+    "priceNote": "Любая сумма",
+    "image": "images/sketch-birthday-fund.webp"
+  },
+  {
+    "id": "marshrut-play",
+    "title": "Спектакль «Маршрут перестроен»",
+    "description": "Хочу попасть на спектакль «Заячьего стона». Он называется как мой канал [«Маршрут перестроен»](https://t.me/perestroen_rusova). Дату лучше выбрать вместе.",
+    "kind": "reserve",
+    "amount": 750000,
+    "priceNote": "за билет",
+    "image": "images/sketch-play.webp",
+    "links": [
+      { "label": "Афиша «Заячьего стона»", "url": "https://www.zayachiyston.ru/afisha" }
+    ]
+  },
+  {
+    "id": "hogwarts-orchestra",
+    "title": "Новый год в Хогвартсе",
+    "description": "Шоу саундтреков Imperial Orchestra в Москве. Дату лучше выбрать вместе.",
+    "kind": "reserve",
+    "amount": 250000,
+    "priceNote": "за билет",
+    "image": "images/sketch-orchestra.webp",
+    "links": [
+      { "label": "Билеты Imperial Orchestra · Москва", "url": "https://imperialorchestra.ru/hogwartsnewyear?tfc_charact:7276582%5B1654963531%5D=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&tfc_div=:::#tickets" }
+    ]
+  },
+  {
+    "id": "curaprox",
+    "title": "Подарочный набор Curaprox",
+    "description": "Подойдёт любой из двух наборов. Если в комплекте ещё и монопучковая щётка, вообще отлично.",
+    "kind": "reserve",
+    "amount": 400000,
+    "image": "images/sketch-curaprox.webp",
+    "links": [
+      { "label": "Набор на Ozon", "url": "https://www.ozon.ru/product/podarochnyy-nabor-curaprox-dlya-uhoda-za-polostyu-rta-dlya-vzroslyh-i-detey-1442845661/" },
+      { "label": "Набор на Wildberries", "url": "https://www.wildberries.ru/catalog/128710220/detail.aspx" }
+    ]
+  },
+  {
+    "id": "cosmetics-pouch",
+    "title": "Косметичка или органайзер",
+    "description": "Вместительная косметичка для поездок или органайзер, который можно переложить из одной сумки в другую.",
+    "kind": "reserve",
+    "amount": 150000,
+    "image": "images/sketch-pouch.webp",
+    "links": [
+      { "label": "Пример вместительной косметички · Золотое яблоко", "url": "https://goldapple.ru/19000159499-cosmetic-bag" }
+    ]
+  },
+  {
+    "id": "coffee-beans",
+    "title": "Набор кофе в зёрнах",
+    "description": "Хочу попробовать несколько сортов от обжарщика.",
+    "kind": "reserve",
+    "amount": 380000,
+    "image": "images/sketch-coffee.webp",
+    "links": [
+      { "label": "Tasty Coffee · набор для эспрессо", "url": "https://shop.tastycoffee.ru/giftbox/coffee-sample-box-3" },
+      { "label": "Tasty Coffee · набор для фильтра", "url": "https://shop.tastycoffee.ru/giftbox/coffee-sample-box-2" }
+    ]
+  },
+  {
+    "id": "printed-scarf",
+    "title": "Платок с принтом",
+    "description": "Буду рада любому из этих четырёх платков.",
+    "kind": "reserve",
+    "amount": 200000,
+    "priceNote": "у By Ruccko",
+    "image": "images/sketch-scarf-roosters.webp",
+    "links": [
+      { "label": "Платок «Неваляшка»", "url": "https://market.yandex.ru/card/shelkovyy-platok-nevalyashka/103763352017?do-waremd5=Wx5SlVe7qlSWfZzR1SbqQQ" },
+      { "label": "Платок «Петушки на палочке»", "url": "https://market.yandex.ru/card/platok-s-petushkami-na-palochke-shelk/5408294226?do-waremd5=XuhFasLl3Y1C8OAyn71dbw" },
+      { "label": "Нина Ручкина · Матушка Россия", "url": "https://market.yandex.ru/card/platok-russkiye-v-mode-matushka-rossiya-by-nina-ruchkina-iskusstvennyy-shelk-90x90-sm/5701260248?do-waremd5=x6n1Kk739uXjiR4gmt3vnA" },
+      { "label": "Платок «Русская эмаль. Нежная»", "url": "https://market.yandex.ru/card/platok-russkaya-emal-nezhnaya/103558879269?do-waremd5=PMSc8BvodKFz13i3Um-x3w" }
+    ]
+  },
+  {
+    "id": "prosto-lanyard",
+    "title": "Ремешок DAPROSTO для телефона",
+    "description": "Нежно-розовый тканевый ремешок-резинка со сборками и двумя карабинами. Длина регулируется до 130 см.",
+    "kind": "reserve",
+    "amount": 200000,
+    "image": "images/sketch-daprosto-single-strap.webp",
+    "links": [
+      { "label": "Светло-розовый ремешок DAPROSTO", "url": "https://market.yandex.ru/card/remeshok-rezinka-svetlo-rozovyy-dlya-telefona--obves-dlya-sumki-c-regulirovkoy-dliny-ot-brenda-daprosto/5930513227?do-waremd5=Wrk6qhAv5oZQKDR1NWQ5LA" }
+    ]
+  },
+  {
+    "id": "magsafe-power-bank",
+    "title": "Пауэрбанк MagSafe",
+    "description": "Магнитный пауэрбанк для iPhone ёмкостью от 10 000 мА·ч. Желательно тонкий.",
+    "kind": "reserve",
+    "amount": 650000,
+    "image": "images/sketch-powerbank-orange.webp",
+    "links": [
+      { "label": "Пример · Baseus PicoGo AM52 Slim", "url": "https://baseusrussia.ru/catalog/product/poverbank-baseus-picogo-am52-slim-qi2-2-magnetic-10000mah-45w-kabel-v-komplekte-usb-c-usb-c-30sm-chye/" }
+    ]
+  },
+  {
+    "id": "not-a-perfume-superdose",
+    "title": "Not a Perfume Superdose",
+    "description": "Парфюмерная вода Juliette Has a Gun. Хочу именно Superdose. Цена со скидкой при входе в «Золотое Яблоко».",
+    "kind": "reserve",
+    "amount": 1095600,
+    "priceNote": "за 100 мл",
+    "image": "images/sketch-superdose.webp",
+    "links": [
+      { "label": "Not a Perfume Superdose в «Золотом Яблоке»", "url": "https://goldapple.ru/26661500002-not-a-perfume-superdose" }
+    ]
+  },
+  {
+    "id": "ticket-to-ride",
+    "title": "Ticket to Ride: Европа",
+    "description": "Настолка «Билет на поезд» для вечера дома. Базовая игра на русском.",
+    "kind": "reserve",
+    "amount": 500000,
+    "image": "images/sketch-boardgame.webp",
+    "links": [
+      { "label": "Базовая игра в Hobby Games", "url": "https://hobbygames.ru/ticket-to-ride-evropa-izdanie-na-russkom-jazike" }
+    ]
+  }
+]

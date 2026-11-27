@@ -1,0 +1,26 @@
+{
+  "name": "birthday-wishlist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode demo",
+    "dev:banks": "vite --mode bank-preview --host 127.0.0.1",
+    "dev:live": "vite --mode live",
+    "build": "vite build --mode demo",
+    "build:live": "vite build --mode live",
+    "preview": "vite preview",
+    "catalog:sql": "node supabase/catalog-sql.js",
+    "test": "node --test tests/database.test.js tests/notifications.test.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@playwright/test": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}

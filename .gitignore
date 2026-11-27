@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+.env*
+!.env.example
+.playwright/
+playwright-report/
+test-results/
+supabase/.temp/
+PROGRESS.md
+bank-collection-avatar.png

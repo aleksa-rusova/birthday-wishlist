@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Сашин список подарков на 16 декабря.">
+  <meta property="og:title" content="Сашин вишлист · 16 декабря">
+  <meta property="og:description" content="Подарки, которым я буду рада.">
+  <title>Сашин вишлист · 16 декабря</title>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">К подаркам</a>
+  <header class="topbar shell">
+    <a class="wordmark" href="./" aria-label="Сашин вишлист"><span class="route-mark" aria-hidden="true"></span> Сашин вишлист</a>
+    <p class="demo-tag" id="demo-tag" hidden title="В предпросмотре бронь сохраняется в этом браузере">Предпросмотр</p>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="greeting">
+      <div class="hero-copy">
+        <p class="birthday"><span aria-hidden="true"></span><time datetime="12-16">16 декабря</time></p>
+        <h1 id="greeting">Сашин<br>вишлист</h1>
+        <p class="intro">Собрала здесь подарки, которым буду рада.</p>
+        <a class="button primary hero-button" href="#catalog">Посмотреть подарки</a>
+      </div>
+      <img class="hero-art" src="%BASE_URL%images/sketch-hero.webp" alt="Акварельный указатель и подарок на развороте скетчбука" width="1200" height="800" fetchpriority="high">
+    </section>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <div class="catalog-heading">
+          <h2 id="catalog-title">Подарки</h2>
+          <span id="gift-count" class="gift-count" hidden></span>
+        </div>
+        <div class="filters" role="group" aria-label="Тип подарка">
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">Все</button>
+          <button class="filter" data-filter="reserve" aria-pressed="false" type="button">Подарить целиком</button>
+          <button class="filter" data-filter="fund" aria-pressed="false" type="button">Сборы</button>
+        </div>
+      </div>
+      <p id="catalog-status" class="catalog-status" role="status" hidden>Загружаю подарки…</p>
+      <button id="refresh" class="button secondary" type="button" hidden>Обновить</button>
+      <div id="gift-grid" class="grid"></div>
+      <noscript><p class="notice">Открой страницу в браузере с включённым JavaScript, чтобы увидеть подарки и их статусы.</p></noscript>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <span>Сашин вишлист · 16 декабря</span>
+    <a id="demo-admin" href="./admin.html" hidden>Панель хозяйки в предпросмотре</a>
+  </footer>
+  <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="gift-title">
+    <div id="gift-detail"></div>
+    <button id="close-gift" type="button" class="close-button" aria-label="Закрыть карточку" autofocus>×</button>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

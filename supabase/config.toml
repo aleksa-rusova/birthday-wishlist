@@ -1,0 +1,4 @@
+project_id = "birthday-wishlist"
+
+[functions.notify-lili]
+verify_jwt = false
