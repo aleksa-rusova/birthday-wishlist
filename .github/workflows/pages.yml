@@ -9,7 +9,7 @@ on:
         options:
           - demo
           - live
-        default: demo
+        default: live
 
 permissions:
   contents: read
