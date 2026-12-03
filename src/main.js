@@ -10,6 +10,7 @@ const status = document.querySelector('#catalog-status');
 const retry = document.querySelector('#refresh');
 const count = document.querySelector('#gift-count');
 const filters = document.querySelectorAll('[data-filter]');
+const sort = document.querySelector('#gift-sort');
 const mode = isBankPreview ? 'bank-preview' : (isDemo ? 'preview-v2' : 'live');
 const reservationsPrefix = `birthday-wishlist-${mode}-reservation-`;
 const connectionError = 'Связь прервалась. Обнови каталог, чтобы проверить статус.';
@@ -154,6 +155,9 @@ function card(gift) {
 
 function renderGrid() {
   const visible = gifts.filter((gift) => selectedFilter === 'all' || gift.kind === selectedFilter);
+  if (sort.value === 'price') {
+    visible.sort((a, b) => (a.amount ?? Number.MAX_SAFE_INTEGER) - (b.amount ?? Number.MAX_SAFE_INTEGER));
+  }
   const { gift: focusedId, action: focusedAction } = document.activeElement?.dataset ?? {};
   const plural = new Intl.PluralRules('ru').select(visible.length);
   count.textContent = `${visible.length} ${{ one: 'подарок', few: 'подарка' }[plural] ?? 'подарков'}`;
@@ -364,6 +368,8 @@ function renderDetail() {
       links),
   );
 }
+
+sort.addEventListener('change', renderGrid);
 
 for (const filter of filters) {
   filter.addEventListener('click', () => {

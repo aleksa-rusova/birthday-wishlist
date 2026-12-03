@@ -32,10 +32,18 @@
           <h2 id="catalog-title">Подарки</h2>
           <span id="gift-count" class="gift-count" hidden></span>
         </div>
-        <div class="filters" role="group" aria-label="Тип подарка">
-          <button class="filter" data-filter="all" aria-pressed="true" type="button">Все</button>
-          <button class="filter" data-filter="reserve" aria-pressed="false" type="button">Подарить целиком</button>
-          <button class="filter" data-filter="fund" aria-pressed="false" type="button">Сборы</button>
+        <div class="catalog-controls">
+          <div class="filters" role="group" aria-label="Тип подарка">
+            <button class="filter" data-filter="all" aria-pressed="true" type="button">Все</button>
+            <button class="filter" data-filter="reserve" aria-pressed="false" type="button">Подарить целиком</button>
+            <button class="filter" data-filter="fund" aria-pressed="false" type="button">Сборы</button>
+          </div>
+          <label class="catalog-sort" for="gift-sort">Сортировка
+            <select id="gift-sort">
+              <option value="price" selected>Сначала дешевле</option>
+              <option value="priority">По приоритету Саши</option>
+            </select>
+          </label>
         </div>
       </div>
       <p id="catalog-status" class="catalog-status" role="status" hidden>Загружаю подарки…</p>
