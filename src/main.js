@@ -2,6 +2,7 @@ import {
   assetUrl, BANKS, button, element, getLocal, httpsLink, outsideLink, putLocal, rubles, timestamp,
 } from './ui.js';
 import { demoStorageKey, getCatalog, isBankPreview, isDemo, releaseGift, reserveGift } from './store.js';
+import priorityOrder from './priority-order.json';
 
 const grid = document.querySelector('#gift-grid');
 const dialog = document.querySelector('#gift-dialog');
@@ -11,6 +12,7 @@ const retry = document.querySelector('#refresh');
 const count = document.querySelector('#gift-count');
 const filters = document.querySelectorAll('[data-filter]');
 const sort = document.querySelector('#gift-sort');
+const priorityPositions = new Map(priorityOrder.map((id, index) => [id, index]));
 const mode = isBankPreview ? 'bank-preview' : (isDemo ? 'preview-v2' : 'live');
 const reservationsPrefix = `birthday-wishlist-${mode}-reservation-`;
 const connectionError = 'Связь прервалась. Обнови каталог, чтобы проверить статус.';
@@ -157,6 +159,9 @@ function renderGrid() {
   const visible = gifts.filter((gift) => selectedFilter === 'all' || gift.kind === selectedFilter);
   if (sort.value === 'price') {
     visible.sort((a, b) => (a.amount ?? Number.MAX_SAFE_INTEGER) - (b.amount ?? Number.MAX_SAFE_INTEGER));
+  } else {
+    visible.sort((a, b) => (priorityPositions.get(a.id) ?? priorityPositions.size) -
+      (priorityPositions.get(b.id) ?? priorityPositions.size));
   }
   const { gift: focusedId, action: focusedAction } = document.activeElement?.dataset ?? {};
   const plural = new Intl.PluralRules('ru').select(visible.length);
