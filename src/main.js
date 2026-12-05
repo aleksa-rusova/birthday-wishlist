@@ -34,11 +34,15 @@ document.querySelector('#demo-tag').hidden = !isDemo;
 document.querySelector('#demo-admin').hidden = !isDemo;
 status.hidden = false;
 
+function showsAsFund(gift) {
+  return gift.kind === 'fund' || gift.id === 'plaud-notepin-s';
+}
+
 function getGiftStatus(gift) {
   if (gift.mine) return ['Подарок за тобой', 'complete'];
   if (gift.reserved) return ['Уже заняли', 'taken'];
   if (fundFinished(gift)) return ['Собрано', 'complete'];
-  if (gift.kind === 'fund') {
+  if (showsAsFund(gift)) {
     return canStartTransfer(gift) ? ['Можно скинуться', 'collecting'] : ['Сбор готовится', 'collecting'];
   }
   return gift.collected ? ['Есть взносы', 'collecting'] : ['Можно подарить', 'available'];
@@ -72,7 +76,7 @@ function badge(gift) {
 }
 
 function price(gift) {
-  if (gift.kind === 'reserve') {
+  if (!showsAsFund(gift)) {
     const estimate = gift.amount == null ? null : element('p', { class: 'price' }, `≈ ${rubles(gift.amount)}`,
       gift.priceNote ? element('span', { class: 'price-note' }, ` ${gift.priceNote}`) : null);
     if (!gift.collected) return estimate;
@@ -134,12 +138,14 @@ function canBuy(gift) {
 function card(gift) {
   const canReserve = canBuy(gift);
   const canContribute = canStartTransfer(gift);
+  const contributionFirst = canContribute && showsAsFund(gift);
   const giftButton = (label, action, style) => button(label, {
     style, 'data-gift': gift.id, 'data-action': action, 'aria-label': `${label} · ${gift.title}`,
     onClick: (event) => openGift(gift.id, event.currentTarget, action),
   });
-  const purchase = canReserve ? giftButton('Купить самому', 'purchase', 'primary') : null;
-  const contribution = canContribute ? giftButton('Скинуться', 'contribute', canReserve ? 'secondary' : 'primary') : null;
+  const purchase = canReserve ? giftButton('Купить самому', 'purchase', contributionFirst ? 'secondary' : 'primary') : null;
+  const contribution = canContribute ? giftButton('Скинуться', 'contribute', contributionFirst ? 'primary' : 'secondary') : null;
+  const actions = contributionFirst ? [contribution, purchase] : [purchase, contribution];
   const details = !purchase && !contribution
     ? giftButton(gift.mine ? 'Моя бронь' : 'Подробнее', 'purchase', 'secondary') : null;
   return element('article', { class: 'gift-card' },
@@ -151,12 +157,13 @@ function card(gift) {
       giftDescription(gift),
       element('div', { class: 'card-bottom' },
         price(gift),
-        element('div', { class: 'card-actions' }, purchase, contribution, details))),
+        element('div', { class: 'card-actions' }, ...actions, details))),
   );
 }
 
 function renderGrid() {
-  const visible = gifts.filter((gift) => selectedFilter === 'all' || gift.kind === selectedFilter);
+  const visible = gifts.filter((gift) => selectedFilter === 'all' || gift.kind === selectedFilter ||
+    (selectedFilter === 'fund' && showsAsFund(gift)));
   if (sort.value === 'price') {
     visible.sort((a, b) => (a.amount ?? Number.MAX_SAFE_INTEGER) - (b.amount ?? Number.MAX_SAFE_INTEGER));
   } else {

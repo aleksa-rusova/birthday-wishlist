@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { adminId, createTestDb, runRpc, testOrigin } from './fixture.js';
 
@@ -22,7 +23,7 @@ for (const width of [1440, 620, 390, 360]) {
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
     await page.goto(demoUrl);
     await expect(page.getByRole('article')).toHaveCount(14);
-    await expect(page.locator('.gift-card .price')).toHaveCount(11);
+    await expect(page.locator('.gift-card .price')).toHaveCount(10);
     await expect(card(page, 'Спектакль «Маршрут перестроен»')).toContainText(/≈\s7\s500\s₽ за билет/);
     await expect(card(page, 'Спектакль «Маршрут перестроен»').getByRole('link', { name: '«Маршрут перестроен»' }))
       .toHaveAttribute('href', 'https://t.me/perestroen_rusova');
@@ -51,7 +52,9 @@ for (const width of [1440, 620, 390, 360]) {
     await page.keyboard.press('Escape');
     await expect(card(page, 'Подарочный набор Curaprox').getByRole('button')).toBeFocused();
     await page.getByRole('button', { name: 'Сборы', exact: true }).click();
-    await expect(page.getByRole('article')).toHaveCount(3);
+    await expect(page.getByRole('article')).toHaveCount(4);
+    await expect(card(page, 'Диктофон PLAUD NotePin S').getByRole('progressbar'))
+      .toHaveAccessibleName(/Собрано 0\s₽ из 23\s990\s₽/);
     await expect(card(page, 'Просто скинуться')).toContainText('Любая сумма');
     await openCard(page, 'Выходные за городом');
     await expect(modal(page).getByText('Банковские ссылки появятся здесь.')).toBeVisible();
@@ -82,7 +85,7 @@ test('preview uses the real gift links and admin release updates another tab', a
   await expect(modal(page)).toContainText(/10\s956\s₽ за 100 мл/);
   await page.keyboard.press('Escape');
   await openCard(page, 'Диктофон PLAUD NotePin S');
-  await expect(modal(page)).toContainText(/≈\s23\s990\s₽/);
+  await expect(modal(page).getByRole('progressbar')).toHaveAttribute('max', '2399000');
   await expect(modal(page).getByRole('link', { name: 'PLAUD NotePin S в магазине «Вспомни всё»' }))
     .toHaveAttribute('href', 'https://vspomni-vse.ru/products/plaud-notepin-s/');
   await expect(modal(page).getByRole('button', { name: 'Подтвердить бронь' })).toBeVisible();
@@ -141,6 +144,28 @@ async function attachTestApi(context, db) {
     }
   });
 }
+
+test('the recorder shows a collection goal and can still be reserved', async ({ context, page }) => {
+  const db = await createTestDb();
+  try {
+    const recorderSql = new URL('../supabase/updates/2026-12-05-plaud-notepin-s.sql', import.meta.url);
+    await db.exec(await readFile(recorderSql, 'utf8'));
+    await db.query(`insert into wishlist_private.fund_banks (gift_id, bank, url, received) values
+      ('birthday-fund', 'tbank', $1, 0), ('plaud-notepin-s', 'tbank', null, 500000)`, [tbankUrl]);
+    await attachTestApi(context, db);
+    await page.goto(liveUrl);
+    const recorder = card(page, 'Диктофон PLAUD NotePin S');
+    await expect(recorder.getByRole('progressbar')).toHaveAttribute('value', '500000');
+    await expect(recorder.getByRole('button').first()).toHaveAccessibleName(/Скинуться/);
+    await expect(recorder.getByRole('button').first()).toHaveClass(/primary/);
+    await recorder.getByRole('button', { name: /Скинуться/ }).click();
+    await expect(modal(page).getByRole('link', { name: 'Т-Банк' })).toHaveAttribute('href', tbankUrl);
+    await modal(page).getByRole('button', { name: 'Купить самому' }).click();
+    await expect(modal(page).getByRole('button', { name: 'Подтвердить бронь' })).toBeVisible();
+  } finally {
+    await db.close();
+  }
+});
 
 test('guests reserve independently and choose between reconciled bank collections', async ({ browser }) => {
   const db = await createTestDb();
