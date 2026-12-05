@@ -32,7 +32,7 @@
   {
     "id": "marshrut-play",
     "title": "Спектакль «Маршрут перестроен»",
-    "description": "Хочу попасть на спектакль «Заячьего стона». Он называется так же, как мой канал [«Маршрут перестроен»](https://t.me/perestroen_rusova). Дату лучше выбрать вместе.",
+    "description": "Хочу попасть на спектакль «Заячьего стона». Он называется так же, как мой канал [«Маршрут перестроен»](https://t.me/perestroen_rusova).",
     "kind": "reserve",
     "amount": 750000,
     "priceNote": "за билет",
@@ -44,7 +44,7 @@
   {
     "id": "hogwarts-orchestra",
     "title": "Новый год в Хогвартсе",
-    "description": "Шоу саундтреков Imperial Orchestra в Москве. Дату лучше выбрать вместе.",
+    "description": "Шоу саундтреков Imperial Orchestra в Москве.",
     "kind": "reserve",
     "amount": 250000,
     "priceNote": "за билет",
