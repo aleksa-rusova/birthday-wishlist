@@ -85,7 +85,7 @@
     "image": "images/sketch-coffee.webp",
     "links": [
       { "label": "Tasty Coffee · набор для эспрессо", "url": "https://shop.tastycoffee.ru/giftbox/coffee-sample-box-3" },
-      { "label": "Tasty Coffee · набор для фильтра", "url": "https://shop.tastycoffee.ru/giftbox/coffee-sample-box-2" }
+      { "label": "Tasty Coffee · новогодний набор", "url": "https://shop.tastycoffee.ru/giftbox/xmas-box-2" }
     ]
   },
   {
@@ -128,7 +128,7 @@
   {
     "id": "not-a-perfume-superdose",
     "title": "Not a Perfume Superdose",
-    "description": "Парфюмерная вода Juliette Has a Gun. Хочу именно Superdose. Цена со скидкой видна после входа в аккаунт «Золотого Яблока».",
+    "description": "Парфюмерная вода Juliette Has a Gun. Хочу именно Superdose.",
     "kind": "reserve",
     "amount": 1095600,
     "priceNote": "за 100 мл",
