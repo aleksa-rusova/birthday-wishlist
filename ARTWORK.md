@@ -2,6 +2,10 @@
 
 Встроенный ImageGen. Референс обложки и карточек: акварельный указатель канала. Для обложки также использована аватарка канала.
 
+### sketch-plaud-notepin-s.webp
+
+> Use the attached power-bank sketch as a watercolor style reference. Paint one silver PLAUD NotePin S wearable voice recorder, with a narrow pill shape, a single tactile button, a tiny red status light and a dark clip. Place it diagonally on warm ivory watercolor paper with soft coral, turquoise and periwinkle washes, pencil contours and generous margins. Landscape 3:2, no text, logos, borders or extra props.
+
 ### sketch-hero.webp
 
 > Use both owned channel references for the watercolor technique, palette and the recognizable four-arrow signpost. Create a fresh wide 3:2 landscape hero illustration for a personal December birthday wishlist, composed as a real hand-painted traveler’s sketchbook viewed in slight overhead perspective. An open cream watercolor sketchbook is angled very slightly, with the familiar four blank wooden arrows in luminous turquoise, pale aqua, dusty periwinkle and route coral standing on the left page and a warmly wrapped coral-and-aqua birthday present with a loose bow and a small train ticket shape on the right, connected by a faint dashed teal route. At most three small watercolor accents, no extra travel icons. Warm winter daylight, tactile cold-pressed paper, delicate graphite contours, real watercolor blooms, transparent hand-brushed pigment. Painterly focal objects large enough to read on a 320px mobile screen, all details clear with generous margins, especially top and bottom. Natural ivory #F4F0E8, deep teal #315C5A, coral #DF6B58, sand #CDB89B, subtle periwinkle. No text, numbers, lettering, humans, logo, frames, or watermark. No photo, vector, or glossy 3D. This is a single finished illustration.

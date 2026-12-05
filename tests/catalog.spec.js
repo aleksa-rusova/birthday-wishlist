@@ -21,8 +21,8 @@ for (const width of [1440, 620, 390, 360]) {
     page.on('response', (response) => { if (response.status() >= 400) failures.push(response.url()); });
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
     await page.goto(demoUrl);
-    await expect(page.getByRole('article')).toHaveCount(13);
-    await expect(page.locator('.gift-card .price')).toHaveCount(10);
+    await expect(page.getByRole('article')).toHaveCount(14);
+    await expect(page.locator('.gift-card .price')).toHaveCount(11);
     await expect(card(page, 'Спектакль «Маршрут перестроен»')).toContainText(/≈\s7\s500\s₽ за билет/);
     await expect(card(page, 'Спектакль «Маршрут перестроен»').getByRole('link', { name: '«Маршрут перестроен»' }))
       .toHaveAttribute('href', 'https://t.me/perestroen_rusova');
@@ -43,7 +43,7 @@ for (const width of [1440, 620, 390, 360]) {
     await page.screenshot({ path: testInfo.outputPath('catalog.png'), fullPage: true });
     await page.screenshot({ path: testInfo.outputPath('cover.png') });
     await page.getByRole('button', { name: 'Подарить целиком', exact: true }).click();
-    await expect(page.getByRole('article')).toHaveCount(10);
+    await expect(page.getByRole('article')).toHaveCount(11);
     await openCard(page, 'Подарочный набор Curaprox');
     await expect(modal(page).getByRole('link', { name: 'Набор на Ozon' })).toHaveAttribute('href', /ozon\.ru.*1442845661/);
     await expect(modal(page).getByRole('link', { name: 'Набор на Wildberries' })).toHaveAttribute('href', /wildberries\.ru.*128710220/);
@@ -80,6 +80,12 @@ test('preview uses the real gift links and admin release updates another tab', a
   await expect(modal(page).getByRole('link', { name: 'Not a Perfume Superdose в «Золотом Яблоке»' }))
     .toHaveAttribute('href', 'https://goldapple.ru/26661500002-not-a-perfume-superdose');
   await expect(modal(page)).toContainText(/10\s956\s₽ за 100 мл/);
+  await page.keyboard.press('Escape');
+  await openCard(page, 'Диктофон PLAUD NotePin S');
+  await expect(modal(page)).toContainText(/≈\s23\s990\s₽/);
+  await expect(modal(page).getByRole('link', { name: 'PLAUD NotePin S в магазине «Вспомни всё»' }))
+    .toHaveAttribute('href', 'https://vspomni-vse.ru/products/plaud-notepin-s/');
+  await expect(modal(page).getByRole('button', { name: 'Подтвердить бронь' })).toBeVisible();
   await page.keyboard.press('Escape');
   await openCard(page, 'Платок с принтом');
   await expect(modal(page).getByRole('link')).toHaveCount(4);

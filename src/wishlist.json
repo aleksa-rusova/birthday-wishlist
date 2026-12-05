@@ -138,6 +138,17 @@
     ]
   },
   {
+    "id": "plaud-notepin-s",
+    "title": "Диктофон PLAUD NotePin S",
+    "description": "Для встреч и голосовых заметок. Записи можно расшифровать в приложении.",
+    "kind": "reserve",
+    "amount": 2399000,
+    "image": "images/sketch-plaud-notepin-s.webp",
+    "links": [
+      { "label": "PLAUD NotePin S в магазине «Вспомни всё»", "url": "https://vspomni-vse.ru/products/plaud-notepin-s/" }
+    ]
+  },
+  {
     "id": "ticket-to-ride",
     "title": "Ticket to Ride: Европа",
     "description": "Настолка «Билет на поезд» для вечера дома. Базовая игра на русском.",
