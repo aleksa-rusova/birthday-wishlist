@@ -22,8 +22,8 @@ for (const width of [1440, 620, 390, 360]) {
     page.on('response', (response) => { if (response.status() >= 400) failures.push(response.url()); });
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
     await page.goto(demoUrl);
-    await expect(page.getByRole('article')).toHaveCount(14);
-    await expect(page.locator('.gift-card .price')).toHaveCount(10);
+    await expect(page.getByRole('article')).toHaveCount(15);
+    await expect(page.locator('.gift-card .price')).toHaveCount(11);
     await expect(card(page, 'Спектакль «Маршрут перестроен»')).toContainText(/≈\s7\s500\s₽ за билет/);
     await expect(card(page, 'Спектакль «Маршрут перестроен»').getByRole('link', { name: '«Маршрут перестроен»' }))
       .toHaveAttribute('href', 'https://t.me/perestroen_rusova');
@@ -44,7 +44,7 @@ for (const width of [1440, 620, 390, 360]) {
     await page.screenshot({ path: testInfo.outputPath('catalog.png'), fullPage: true });
     await page.screenshot({ path: testInfo.outputPath('cover.png') });
     await page.getByRole('button', { name: 'Подарить целиком', exact: true }).click();
-    await expect(page.getByRole('article')).toHaveCount(11);
+    await expect(page.getByRole('article')).toHaveCount(12);
     await openCard(page, 'Подарочный набор Curaprox');
     await expect(modal(page).getByRole('link', { name: 'Набор на Ozon' })).toHaveAttribute('href', /ozon\.ru.*1442845661/);
     await expect(modal(page).getByRole('link', { name: 'Набор на Wildberries' })).toHaveAttribute('href', /wildberries\.ru.*128710220/);
@@ -67,6 +67,14 @@ for (const width of [1440, 620, 390, 360]) {
 
 test('preview uses the real gift links and admin release updates another tab', async ({ context, page }) => {
   await page.goto(demoUrl);
+  const headings = page.locator('#gift-grid h3');
+  await expect(headings).toHaveCount(15);
+  const order = await headings.allTextContents();
+  expect(order[order.indexOf('Выходные за городом') + 1]).toBe('Книга «Пензенский ажурный платок»');
+  await openCard(page, 'Книга «Пензенский ажурный платок»');
+  await expect(modal(page)).toContainText(/≈\s1\s700\s₽/);
+  await expect(modal(page).getByRole('link', { name: 'Книга на Ozon' })).toHaveAttribute('href', /2616277301\/$/);
+  await page.keyboard.press('Escape');
   await openCard(page, 'Новый год в Хогвартсе');
   const orchestra = modal(page).getByRole('link', { name: 'Билеты Imperial Orchestra · Москва' });
   const link = new URL(await orchestra.getAttribute('href'));

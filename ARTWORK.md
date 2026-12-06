@@ -2,6 +2,10 @@
 
 Встроенный ImageGen. Референс обложки и карточек: акварельный указатель канала. Для обложки также использована аватарка канала.
 
+### sketch-penza-lace-knitting-book.webp
+
+> Create one brand-new landscape 3:2 watercolor gift-card illustration for a personal birthday wishlist. Reference 1 is an Ozon screenshot: use only the photographed subject as inspiration, the Russian hardcover knitting book about the Penza lace shawl, with its deep raspberry red spine and simple red cartouche, and the real knitted ivory openwork fabric. Reference 2 is an owned existing wishlist watercolor: match its handmade delicate graphite linework, warm ivory cold-pressed paper and airy watercolor palette. Paint a face-up closed red-spined hardcover book angled slightly, with cream paper edges clearly visible so this reads as a book. Put a stylized diamond-shaped raspberry label with a thin warm gold ornamental edge on the front, without any lettering. Behind the book to its right, place a softly folded, pale cream knitted shawl with visible repeating diamond-shaped eyelets, a scalloped edge and believable soft yarn; optionally one tiny ball of the same wool. Keep the book the primary subject. Muted coral, dark raspberry, warm ivory and a few cool dusty teal brush accents, delicate authentic brush blooms and breathing room at the edges. Centered objects, no crop, subtle shading and generous unpainted warm paper. Do not copy the book cover photograph or fine layout. No platform UI, type, letters, prices, badges, logos, borders, photorealism, rendering or gradients.
+
 ### sketch-plaud-notepin-s.webp
 
 > Use the attached power-bank sketch as a watercolor style reference. Paint one silver PLAUD NotePin S wearable voice recorder, with a narrow pill shape, a single tactile button, a tiny red status light and a dark clip. Place it diagonally on warm ivory watercolor paper with soft coral, turquoise and periwinkle washes, pencil contours and generous margins. Landscape 3:2, no text, logos, borders or extra props.

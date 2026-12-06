@@ -12,6 +12,17 @@
     ]
   },
   {
+    "id": "penza-lace-knitting-book",
+    "title": "Книга «Пензенский ажурный платок»",
+    "description": "Светлана Логинова. Второе, обновлённое издание.",
+    "kind": "reserve",
+    "amount": 170000,
+    "image": "images/sketch-penza-lace-knitting-book.webp",
+    "links": [
+      { "label": "Книга на Ozon", "url": "https://www.ozon.ru/product/penzenskiy-azhurnyy-platok-prakticheskaya-entsiklopediya-russkogo-vyazaniya-2-e-izdanie-2616277301/" }
+    ]
+  },
+  {
     "id": "mortgage-month",
     "title": "Минус месяц ипотеки",
     "description": "Можно скинуться на досрочное погашение.",
